@@ -1,0 +1,119 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    // {
+    //   "label": "API",
+    //   "type": "shell",
+    //   "command": "source .venv/bin/activate && rest_api",
+    //   "options": {
+    //     "cwd": "${workspaceFolder}/rest-api",
+    //     "shell": {
+    //       "executable": "/bin/bash",
+    //       "args": ["-c"]
+    //     }
+    //   },
+    //   "presentation": {
+    //     "echo": true,
+    //     "reveal": "always",
+    //     "focus": false,
+    //     "panel": "shared",
+    //     "showReuseMessage": true,
+    //     "clear": false
+    //   }
+    // },
+    {
+      "label": "API",
+      "type": "shell",
+      "command": "${workspaceFolder}/rest-api/.venv/bin/rest_api",
+      "options": {
+        "cwd": "${workspaceFolder}/rest-api"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "DB: Apply Schema",
+      "type": "shell",
+      "command": "${workspaceFolder}/database/.venv/bin/python",
+      "args": ["-m", "database.cli", "apply-schema"],
+      "options": {
+        "cwd": "${workspaceFolder}/database"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: Seed DB",
+      "type": "shell",
+      "command": "${workspaceFolder}/database/.venv/bin/python",
+      "args": ["-m", "database.cli", "seed"],
+      "options": {
+        "cwd": "${workspaceFolder}/database"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: Generate Models",
+      "type": "shell",
+      "command": "${workspaceFolder}/database/.venv/bin/python",
+      "args": ["-m", "database.cli", "gen-models"],
+      "options": {
+        "cwd": "${workspaceFolder}/database"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: Generate Seed SQL",
+      "type": "shell",
+      "command": "${workspaceFolder}/database/.venv/bin/python",
+      "args": ["-m", "database.cli", "generate-seed-sql"],
+      "options": {
+        "cwd": "${workspaceFolder}/database"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: Generate Regions SQL",
+      "type": "shell",
+      "command": "${workspaceFolder}/database/.venv/bin/python",
+      "args": ["-m", "database.cli", "generate-regions-sql"],
+      "options": {
+        "cwd": "${workspaceFolder}/database"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Install DB",
+      "type": "shell",
+      "command": "${workspaceFolder}/deployment/.venv/bin/invoke",
+      "args": ["build"],
+      "options": {
+        "cwd": "${workspaceFolder}/deployment"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

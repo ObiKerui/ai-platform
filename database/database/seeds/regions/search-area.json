@@ -1,0 +1,20 @@
+{
+  "name": "Search Area",
+  "description": "Area designated for the initial search.",
+  "properties": {
+    "type": "search",
+    "colour": "#22c55e"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [-2.0, 53.0],
+        [-1.9, 53.0],
+        [-1.9, 53.1],
+        [-2.0, 53.1],
+        [-2.0, 53.0]
+      ]
+    ]
+  }
+}
